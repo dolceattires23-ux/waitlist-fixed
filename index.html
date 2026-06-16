@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Dolce Attires — Refined. Timeless. Limited. Pre-order the Henley Shirt and Pinstripe Pants. First 50 pieces at 20% off." />
+  <meta name="theme-color" content="#0A0A0A" />
+  <meta property="og:title" content="Dolce Attires — Pre-Order 2025 Collection" />
+  <meta property="og:description" content="Be among the first to access Dolce Attires newest essentials. Limited first production run." />
+  <title>Dolce Attires — Refined. Timeless. Limited.</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230A0A0A'/><path d='M16 4 L28 16 L16 28 L4 16 Z' fill='%23C9B99A'/></svg>" />
+  <!-- System fonts with fallbacks - no external dependencies -->
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&display=swap');
+    
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --black:#0A0A0A; --charcoal:#1C1C1E; --ghost:#2A2A2C; --silver:#A8A8A8; --ivory:#F5F0E8; --beige:#C9B99A; }
+    html { scroll-behavior:smooth; }
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background:var(--black); color:var(--ivory); line-height:1.6; }
+    .serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+    .eyebrow { font-size:8px; letter-spacing:0.18em; color:var(--silver); text-transform:uppercase; font-weight:500; font-family:'Inter', sans-serif; }
+    .btn { display:inline-flex; align-items:center; gap:8px; padding:14px 32px; background:var(--beige); color:var(--black); border:none; cursor:pointer; font-size:12px; letter-spacing:0.16em; text-transform:uppercase; text-decoration:none; transition:all 0.3s; font-weight:500; border:1px solid var(--beige); }
+    .btn:hover { opacity:0.9; }
+    .btn-ghost { padding:0; background:none; border:none; color:var(--beige); font-size:11px; letter-spacing:0.16em; text-transform:uppercase; cursor:pointer; transition:color 0.3s; text-decoration:underline; font-weight:500; }
+    .btn-ghost:hover { opacity:0.8; }
+    .nav-link { cursor:pointer; color:var(--silver); transition:color 0.3s; }
+    .nav-link:hover { color:var(--beige); }
+    .divider { border:none; border-top:1px solid var(--ghost); margin:0; }
+    .card { border:1px solid var(--ghost); background:var(--charcoal); overflow:hidden; }
+    .rep-note { font-size:9px; color:var(--silver); padding:10px 16px; background:rgba(0,0,0,0.3); text-align:center; }
+    .combo-card { border:1px solid var(--beige); background:rgba(201,185,154,0.08); }
+    
+    @media (max-width:768px) {
+      .two-col { grid-template-columns:1fr !important; }
+      .nav-desktop { display:none !important; }
+      .nav-mobile-btn { display:flex !important; }
+      .combo-inner { flex-direction:column !important; text-align:center; align-items:center !important; }
+      .footer-inner { flex-direction:column !important; gap:28px !important; }
+    }
+    @media (min-width:769px) { .nav-mobile-btn { display:none !important; } }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script>
+    const e = React.createElement;
+    
+    // Constants
+    const TALLY_URL = "https://tally.so/r/wADQpL";
+    const HENLEY_DARK = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 500'%3E%3Crect width='400' height='500' fill='%23222'/%3E%3Ctext x='50%25' y='50%25' font-size='24' fill='%23888' text-anchor='middle' dominant-baseline='middle'%3EHenley - Dark%3C/text%3E%3C/svg%3E";
+    const MODEL_SEATED_BLACK = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 500'%3E%3Crect width='400' height='500' fill='%23111'/%3E%3Ctext x='50%25' y='50%25' font-size='24' fill='%23666' text-anchor='middle' dominant-baseline='middle'%3EModel Seated Black%3C/text%3E%3C/svg%3E";
+    const MODEL_SEATED_WHITE = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 500'%3E%3Crect width='400' height='500' fill='%23333'/%3E%3Ctext x='50%25' y='50%25' font-size='24' fill='%23999' text-anchor='middle' dominant-baseline='middle'%3EModel Seated White%3C/text%3E%3C/svg%3E";
+    const PANTS_OLD = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 500'%3E%3Crect width='400' height='500' fill='%23222'/%3E%3Ctext x='50%25' y='50%25' font-size='24' fill='%23888' text-anchor='middle' dominant-baseline='middle'%3EPants Old%3C/text%3E%3C/svg%3E";
+    const PANTS_BACK = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 500'%3E%3Crect width='400' height='500' fill='%23333'/%3E%3Ctext x='50%25' y='50%25' font-size='24' fill='%23999' text-anchor='middle' dominant-baseline='middle'%3EPants Back%3C/text%3E%3C/svg%3E";
+    const PANTS_LABEL = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 500'%3E%3Crect width='400' height='500' fill='%23111'/%3E%3Ctext x='50%25' y='50%25' font-size='24' fill='%23666' text-anchor='middle' dominant-baseline='middle'%3EPants Label%3C/text%3E%3C/svg%3E";
+
+    const HENLEY_SLIDES = [
+      { src: HENLEY_DARK, alt: "Henley Shirt - dark moody portrait" },
+      { src: MODEL_SEATED_BLACK, alt: "Henley and Pinstripe Pants - seated look in charcoal" },
+      { src: MODEL_SEATED_WHITE, alt: "Henley in white paired with grey pinstripe" },
+    ];
+    const PANTS_SLIDES = [
+      { src: PANTS_OLD, alt: "Pinstripe Pants - floating product shot" },
+      { src: PANTS_BACK, alt: "Pinstripe Pants - back pocket detail" },
+      { src: PANTS_LABEL, alt: "Pinstripe Pants - Dolce Attires label closeup" },
+      { src: MODEL_SEATED_BLACK, alt: "Pants on model - full seated look" },
+    ];
+
+    const SIZE_CHARTS = {
+      henley: {
+        headers: ["Size", "Chest (in)", "Shoulders (in)", "Length (in)"],
+        rows: [["XS","34-36","16.5","27"],["S","36-38","17","27.5"],["M","38-40","17.5","28"],["L","40-42","18","28.5"],["XL","42-44","18.5","29"],["XXL","44-46","19","29.5"]],
+      },
+      pants: {
+        headers: ["Size", "Waist (in)", "Inseam (in)", "Rise (in)"],
+        rows: [["XS","28-30","28","9"],["S","30-32","30","9.5"],["M","32-34","32","10"],["L","34-36","34","10.5"],["XL","36-38","36","11"],["XXL","38-40","38","11.5"]],
+      },
+    };
+
+    // Slider Component
+    function Slider({ slides, height = "480px", mobileHeight = "300px" }) {
+      const [idx, setIdx] = React.useState(0);
+      const go = (i) => setIdx((idx + i + slides.length) % slides.length);
+      const slide = slides[idx];
+      
+      return e('div', { style: { position: 'relative', overflow: 'hidden' } },
+        e('img', { 
+          src: slide.src, 
+          alt: slide.alt,
+          style: { width: '100%', height: `clamp(${mobileHeight},60vw,${height})`, objectFit: 'cover', objectPosition: 'center', display: 'block' }
+        }),
+        e('button', { 
+          onClick: () => go(-1),
+          style: { position: 'absolute', left: 16, top: '50%', transform: 'translateY(-50%)', background: 'rgba(0,0,0,0.5)', border: 'none', color: 'var(--ivory)', width: 32, height: 32, cursor: 'pointer', fontSize: 16 }
+        }, '‹'),
+        e('button', { 
+          onClick: () => go(1),
+          style: { position: 'absolute', right: 16, top: '50%', transform: 'translateY(-50%)', background: 'rgba(0,0,0,0.5)', border: 'none', color: 'var(--ivory)', width: 32, height: 32, cursor: 'pointer', fontSize: 16 }
+        }, '›'),
+        e('div', { 
+          style: { position: 'absolute', bottom: 12, left: '50%', transform: 'translateX(-50%)', display: 'flex', gap: 8 }
+        },
+          slides.map((_, i) => e('div', { 
+            key: i,
+            style: { width: 6, height: 6, borderRadius: '50%', background: i === idx ? 'var(--beige)' : 'rgba(201,185,154,0.4)', cursor: 'pointer', transition: 'all 0.3s' }
+          }))
+        )
+      );
+    }
+
+    // Modal Component
+    function SizeGuideModal({ product, onClose }) {
+      const chart = SIZE_CHARTS[product];
+      if (!chart) return null;
+      
+      return e('div', { 
+        onClick: onClose,
+        style: { position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.8)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000 }
+      },
+        e('div', { 
+          onClick: e => e.stopPropagation(),
+          style: { background: 'var(--charcoal)', padding: 'clamp(24px,5vw,48px)', maxWidth: 600, maxHeight: '80vh', overflowY: 'auto', border: '1px solid var(--ghost)' }
+        },
+          e('div', { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24 } },
+            e('h3', { className: 'serif', style: { fontSize: 24, fontWeight: 400, color: 'var(--ivory)' } }, `${product.toUpperCase()} Size Guide`),
+            e('button', { onClick: onClose, style: { background: 'none', border: 'none', color: 'var(--silver)', fontSize: 24, cursor: 'pointer' } }, '×')
+          ),
+          e('table', { style: { width: '100%', borderCollapse: 'collapse' } },
+            e('thead', {},
+              e('tr', {},
+                chart.headers.map(h => e('th', { key: h, style: { textAlign: 'left', padding: 12, borderBottom: '1px solid var(--ghost)', color: 'var(--beige)', fontSize: 12, fontWeight: 500 } }, h))
+              )
+            ),
+            e('tbody', {},
+              chart.rows.map((row, i) => e('tr', { key: i },
+                row.map((cell, j) => e('td', { key: f, style: { padding: 12, borderBottom: '1px solid var(--ghost)', color: 'var(--silver)', fontSize: 13 } }, cell))
+              ))
+            )
+          )
+        )
+      );
+    }
+
+    // Component Functions
+    function UrgencyBanner() {
+      return e('div', { style: { background: 'linear-gradient(90deg,rgba(201,185,154,0.15),transparent)', padding: '12px 24px', textAlign: 'center', borderBottom: '1px solid var(--ghost)' } },
+        e('p', { style: { fontSize: 12, color: 'var(--beige)', letterSpacing: '0.12em', textTransform: 'uppercase' } }, '⏰ First 50 pieces - 20% OFF • Limited quantity available')
+      );
+    }
+
+    function Nav() {
+      const [mobileOpen, setMobileOpen] = React.useState(false);
+      const go = id => () => {
+        document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+        setMobileOpen(false);
+      };
+
+      return e('nav', { style: { borderBottom: '1px solid var(--ghost)', padding: 'clamp(14px,2vw,20px) clamp(24px,5vw,48px)', background: 'var(--charcoal)' } },
+        e('div', { style: { maxWidth: 1100, margin: '0 auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center' } },
+          e('div', { className: 'serif', style: { fontSize: 14, fontWeight: 500, letterSpacing: '0.2em', color: 'var(--ivory)' } }, 'DOLCE ATTIRES'),
+          e('div', { className: 'nav-desktop', style: { display: 'flex', gap: 32 } },
+            e('span', { className: 'nav-link', onClick: go('products'), style: { fontSize: 11 } }, 'Products'),
+            e('span', { className: 'nav-link', onClick: go('benefits'), style: { fontSize: 11 } }, 'Benefits'),
+            e('span', { className: 'nav-link', onClick: go('waitlist'), style: { fontSize: 11 } }, 'Join Waitlist')
+          ),
+          e('button', { 
+            className: 'nav-mobile-btn',
+            onClick: () => setMobileOpen(!mobileOpen),
+            style: { background: 'none', border: 'none', color: 'var(--ivory)', fontSize: 20, cursor: 'pointer' }
+          }, mobileOpen ? '×' : '☰'),
+          mobileOpen && e('div', { style: { position: 'absolute', top: '100%', left: 0, right: 0, background: 'var(--charcoal)', borderBottom: '1px solid var(--ghost)', padding: '16px', display: 'flex', flexDirection: 'column', gap: 12 } },
+            e('span', { className: 'nav-link', onClick: go('products'), style: { fontSize: 12, padding: '8px 0' } }, 'Products'),
+            e('span', { className: 'nav-link', onClick: go('benefits'), style: { fontSize: 12, padding: '8px 0' } }, 'Benefits'),
+            e('span', { className: 'nav-link', onClick: go('waitlist'), style: { fontSize: 12, padding: '8px 0' } }, 'Join Waitlist')
+          )
+        )
+      );
+    }
+
+    function Hero() {
+      return e('section', { style: { padding: 'clamp(80px,15vw,140px) clamp(24px,5vw,48px)', textAlign: 'center', background: 'var(--black)' } },
+        e('div', { style: { maxWidth: 800, margin: '0 auto' } },
+          e('p', { className: 'eyebrow', style: { marginBottom: 20 } }, 'Est. 2023 - Mauritius'),
+          e('h1', { className: 'serif', style: { fontSize: 'clamp(40px,8vw,72px)', fontWeight: 300, color: 'var(--ivory)', lineHeight: 1.1, marginBottom: 24 } }, 'Refined.<br/>Timeless.<br/>Limited.'),
+          e('p', { style: { fontSize: 16, color: 'var(--silver)', lineHeight: 1.8, marginBottom: 32 } }, 'Thoughtfully crafted essentials for the discerning. Pre-order our inaugural collection and join the Dolce Attires inner circle.'),
+          e('a', { href: TALLY_URL, target: '_blank', rel: 'noopener noreferrer', className: 'btn', style: { display: 'inline-flex' } }, e('span', {}, 'Reserve Now'))
+        )
+      );
+    }
+
+    function ProductsSection() {
+      const [modal, setModal] = React.useState(null);
+      
+      return e(React.Fragment, {},
+        modal && e(SizeGuideModal, { product: modal, onClose: () => setModal(null) }),
+        e('section', { id: 'products', style: { padding: 'clamp(64px,8vw,100px) clamp(24px,5vw,48px)' } },
+          e('div', { style: { maxWidth: 1100, margin: '0 auto' } },
+            e('div', { style: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 24, marginBottom: 32 } },
+              e('div', { className: 'card', style: { overflow: 'hidden' } },
+                e(Slider, { slides: HENLEY_SLIDES, height: '480px', mobileHeight: '300px' }),
+                e('p', { className: 'rep-note' }, 'Closest visual representation - final product may vary slightly'),
+                e('div', { style: { padding: 'clamp(20px,3vw,28px)' } },
+                  e('p', { className: 'eyebrow', style: { marginBottom: 8 } }, '01'),
+                  e('h3', { className: 'serif', style: { fontSize: 'clamp(20px,2.5vw,28px)', fontWeight: 400, color: 'var(--ivory)', marginBottom: 8 } }, 'Henley Shirt'),
+                  e('p', { style: { fontSize: 13, color: 'var(--silver)', lineHeight: 1.75, marginBottom: 22 } }, 'Premium comfort meets timeless design. Hand-finished seams and a body-mapped fit.'),
+                  e('hr', { className: 'divider', style: { marginBottom: 18 } }),
+                  e('div', { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10 } },
+                    e('div', {},
+                      e('p', { style: { fontSize: 8, letterSpacing: '0.18em', color: 'var(--silver)', textTransform: 'uppercase', marginBottom: 4 } }, 'From'),
+                      e('p', { className: 'serif', style: { fontSize: 22, fontWeight: 400, color: 'var(--ivory)' } }, 'Rs 900 ', e('span', { style: { fontSize: 13, color: 'var(--silver)' } }, '- 1,400'))
+                    ),
+                    e('button', { className: 'btn-ghost', onClick: () => setModal('henley') }, 'Size Guide')
+                  )
+                )
+              ),
+              e('div', { className: 'card', style: { overflow: 'hidden' } },
+                e(Slider, { slides: PANTS_SLIDES, height: '480px', mobileHeight: '300px' }),
+                e('p', { className: 'rep-note' }, 'Closest visual representation - final product may vary slightly'),
+                e('div', { style: { padding: 'clamp(20px,3vw,28px)' } },
+                  e('p', { className: 'eyebrow', style: { marginBottom: 8 } }, '02'),
+                  e('h3', { className: 'serif', style: { fontSize: 'clamp(20px,2.5vw,28px)', fontWeight: 400, color: 'var(--ivory)', marginBottom: 8 } }, 'Pinstripe Pants'),
+                  e('p', { style: { fontSize: 13, color: 'var(--silver)', lineHeight: 1.75, marginBottom: 22 } }, 'Impeccably tailored. A modern interpretation of a timeless suiting silhouette with subtle pinstripe detailing.'),
+                  e('hr', { className: 'divider', style: { marginBottom: 18 } }),
+                  e('div', { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10 } },
+                    e('div', {},
+                      e('p', { style: { fontSize: 8, letterSpacing: '0.18em', color: 'var(--silver)', textTransform: 'uppercase', marginBottom: 4 } }, 'From'),
+                      e('p', { className: 'serif', style: { fontSize: 22, fontWeight: 400, color: 'var(--ivory)' } }, 'Rs 900 ', e('span', { style: { fontSize: 13, color: 'var(--silver)' } }, '- 1,500'))
+                    ),
+                    e('button', { className: 'btn-ghost', onClick: () => setModal('pants') }, 'Size Guide')
+                  )
+                )
+              )
+            )
+          )
+        )
+      );
+    }
+
+    function LookbookSection() {
+      return e('section', { id: 'lookbook', style: { background: 'var(--charcoal)', borderTop: '1px solid var(--ghost)', borderBottom: '1px solid var(--ghost)', padding: 'clamp(64px,8vw,110px) clamp(24px,5vw,48px)' } },
+        e('div', { style: { maxWidth: 1060, margin: '0 auto' } },
+          e('div', { style: { textAlign: 'center', marginBottom: 48 } },
+            e('p', { className: 'eyebrow', style: { marginBottom: 14 } }, 'Complete The Look'),
+            e('h2', { className: 'serif', style: { fontSize: 'clamp(24px,3.5vw,44px)', fontWeight: 300, color: 'var(--ivory)' } }, 'Worn Together. Made for Each Other.'),
+            e('p', { style: { fontSize: 13, color: 'var(--silver)', marginTop: 14, lineHeight: 1.75, maxWidth: 380, margin: '14px auto 0' } }, 'The Henley Shirt and Pinstripe Pants - a pairing built for quiet distinction.')
+          ),
+          e('div', { className: 'two-col', style: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 36 } },
+            [
+              { src: MODEL_SEATED_BLACK, label: 'Charcoal Henley + Black Pinstripe', price: 'Rs 900 - 1,400' },
+              { src: MODEL_SEATED_WHITE, label: 'White Henley + Grey Pinstripe', price: 'Rs 900 - 1,400' },
+            ].map((item, i) => e('div', { key: i, style: { position: 'relative', overflow: 'hidden', background: '#111113', border: '1px solid var(--ghost)' } },
+              e('img', { 
+                src: item.src, 
+                alt: item.label, 
+                style: { width: '100%', height: 'clamp(260px,42vw,500px)', objectFit: 'cover', objectPosition: 'center top', display: 'block', transition: 'transform 0.6s' },
+                onMouseEnter: e => e.currentTarget.style.transform = 'scale(1.04)',
+                onMouseLeave: e => e.currentTarget.style.transform = 'scale(1)'
+              }),
+              e('div', { style: { position: 'absolute', bottom: 0, left: 0, right: 0, padding: '18px 20px', background: 'linear-gradient(0deg,rgba(0,0,0,0.78) 0%,transparent 100%)' } },
+                e('p', { className: 'serif', style: { fontSize: 15, fontWeight: 400, color: 'var(--ivory)' } }, item.label),
+                e('p', { style: { fontSize: 10, color: 'var(--beige)', marginTop: 3 } }, item.price)
+              )
+            ))
+          ),
+          e('p', { style: { textAlign: 'center', fontSize: 8, color: 'var(--silver)', fontStyle: 'italic', marginBottom: 36, opacity: 0.65 } }, 'Images are closest visual representations. Final garments may differ slightly.'),
+          e('div', { className: 'combo-card combo-inner', style: { padding: 'clamp(24px,4vw,44px) clamp(20px,4vw,52px)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 24 } },
+            e('div', {},
+              e('p', { className: 'eyebrow', style: { marginBottom: 10 } }, 'Best Value - Complete Combo'),
+              e('h3', { className: 'serif', style: { fontSize: 'clamp(20px,3vw,30px)', fontWeight: 300, color: 'var(--ivory)', marginBottom: 8 } }, 'Save 20% When Purchased Together'),
+              e('p', { style: { fontSize: 13, color: 'var(--silver)', lineHeight: 1.75 } }, 
+                'Henley Shirt + Pinstripe Pants - curated to wear together or apart.',
+                e('br', {}),
+                e('span', { style: { textDecoration: 'line-through', marginRight: 8, opacity: 0.6 } }, 'Rs 2,900 '),
+                e('span', { style: { color: 'var(--beige)' } }, '20% off when pre-ordered as a set.')
+              )
+            ),
+            e('a', { href: TALLY_URL, target: '_blank', rel: 'noopener noreferrer', className: 'btn', style: { whiteSpace: 'nowrap', flexShrink: 0 } }, e('span', {}, 'Reserve This Look'))
+          )
+        )
+      );
+    }
+
+    function Benefits() {
+      const items = [
+        { label: 'First 50 - 20% Discount', desc: 'The first 50 customers to pre-order receive an exclusive 20% discount. Lock in your price before they are gone.', highlight: true },
+        { label: 'Early Access', desc: 'Be first in line when pre-orders open, before the general public.' },
+        { label: 'Limited Stock Priority', desc: 'Secure your size and colour from the first production run.' },
+        { label: 'Exclusive Launch Updates', desc: 'Private previews, campaign imagery, and collection notes.' },
+        { label: 'New Colorways First', desc: 'First access to seasonal colour additions, reserved for members.' },
+        { label: 'Priority Purchasing', desc: 'A dedicated purchasing window, solely for the waitlist.' },
+      ];
+      
+      return e('section', { id: 'benefits', style: { padding: 'clamp(64px,8vw,100px) clamp(24px,5vw,48px)', maxWidth: 860, margin: '0 auto' } },
+        e('div', { style: { marginBottom: 52 } },
+          e('p', { className: 'eyebrow', style: { marginBottom: 14 } }, 'Member Benefits'),
+          e('h2', { className: 'serif', style: { fontSize: 'clamp(24px,3.5vw,44px)', fontWeight: 300, color: 'var(--ivory)' } }, 'The Advantage of Being First')
+        ),
+        items.map((item, i) => e('div', { key: i, className: 'benefit-row', style: { display: 'grid', gridTemplateColumns: '28px 1fr', gap: 22, padding: '20px 0', alignItems: 'start' } },
+          e('span', { className: 'serif', style: { fontSize: 12, color: 'var(--beige)', paddingTop: 2, fontStyle: 'italic' } }, String(i+1).padStart(2, '0')),
+          e('div', {},
+            e('h4', { className: 'serif', style: { fontSize: 18, fontWeight: 400, color: item.highlight ? 'var(--beige)' : 'var(--ivory)', marginBottom: 4 } }, item.label),
+            e('p', { style: { fontSize: 13, color: 'var(--silver)', lineHeight: 1.7 } }, item.desc)
+          )
+        ))
+      );
+    }
+
+    function BrandValues() {
+      return e('section', { style: { padding: 'clamp(64px,8vw,100px) clamp(24px,5vw,48px)', background: 'var(--charcoal)' } },
+        e('div', { style: { maxWidth: 1100, margin: '0 auto' } },
+          e('div', { style: { textAlign: 'center', marginBottom: 64 } },
+            e('p', { className: 'eyebrow', style: { marginBottom: 14 } }, 'Why Dolce Attires'),
+            e('h2', { className: 'serif', style: { fontSize: 'clamp(24px,3.5vw,44px)', fontWeight: 300, color: 'var(--ivory)' } }, 'Built to Last. Designed to Inspire.')
+          ),
+          e('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(180px,1fr))', background: 'var(--ghost)', gap: 1 } },
+            [
+              { label: 'Quality', text: 'Every piece passes rigorous quality checks before it reaches your hands.' },
+              { label: 'Craftsmanship', text: 'Precision-constructed - seams, cuts, and finishes built to endure.' },
+              { label: 'Timeless Design', text: 'Beyond seasons and trends. Designed to remain relevant for decades.' },
+              { label: 'Luxury Materials', text: 'Premium fabrics sourced with intention. Worn close, felt longer.' },
+            ].map((v, i) => e('div', { key: i, style: { background: 'var(--charcoal)', padding: 'clamp(28px,4vw,48px) clamp(18px,3vw,36px)' } },
+              e('p', { className: 'eyebrow', style: { marginBottom: 14 } }, v.label),
+              e('p', { style: { fontSize: 13, color: 'var(--silver)', lineHeight: 1.85 } }, v.text)
+            ))
+          )
+        )
+      );
+    }
+
+    function WaitlistCTA() {
+      return e('section', { id: 'waitlist', style: { padding: 'clamp(72px,10vw,120px) clamp(24px,5vw,48px)', borderTop: '1px solid var(--ghost)', textAlign: 'center' } },
+        e('div', { style: { maxWidth: 520, margin: '0 auto' } },
+          e('p', { className: 'eyebrow', style: { marginBottom: 18 } }, 'Reserve Your Place'),
+          e('h2', { className: 'serif', style: { fontSize: 'clamp(30px,5vw,58px)', fontWeight: 300, color: 'var(--ivory)', lineHeight: 1.1, marginBottom: 20 } }, 
+            'Join The ',
+            e('em', { style: { fontStyle: 'italic', color: 'var(--beige)' } }, 'Inner Circle.')
+          ),
+          e('div', { style: { border: '1px solid rgba(201,185,154,0.3)', padding: '16px 20px', marginBottom: 28, background: 'rgba(201,185,154,0.04)' } },
+            e('p', { style: { fontSize: 11, letterSpacing: '0.14em', color: 'var(--beige)', textTransform: 'uppercase', marginBottom: 6 } }, 'Founding Member Offer'),
+            e('p', { style: { fontSize: 14, color: 'var(--ivory)', lineHeight: 1.7 } }, 
+              'The first ',
+              e('strong', { style: { color: 'var(--beige)' } }, '50 pieces'),
+              ' are sold at a ',
+              e('strong', { style: { color: 'var(--beige)' } }, '20% discount'),
+              '.',
+              e('br', {}),
+              'Secure your spot before they are gone.'
+            )
+          ),
+          e('p', { style: { fontSize: 14, color: 'var(--silver)', lineHeight: 1.85, marginBottom: 40 } }, 'Limited first production run. Priority access reserved exclusively for waitlist members.'),
+          e('a', { href: TALLY_URL, target: '_blank', rel: 'noopener noreferrer', className: 'btn', style: { display: 'inline-flex', padding: '16px clamp(32px,6vw,64px)' } }, e('span', {}, 'Join The Waitlist')),
+          e('p', { style: { marginTop: 22, fontSize: 9, color: 'var(--ghost)', letterSpacing: '0.18em' } }, 'Limited first production run - Priority access for members')
+        )
+      );
+    }
+
+    function Footer() {
+      const go = id => () => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+      
+      return e('footer', { style: { borderTop: '1px solid var(--ghost)', padding: 'clamp(36px,5vw,56px) clamp(24px,5vw,48px) 28px' } },
+        e('div', { style: { maxWidth: 1100, margin: '0 auto' } },
+          e('div', { className: 'footer-inner', style: { display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 32, marginBottom: 44 } },
+            e('div', {},
+              e('div', { className: 'serif', style: { fontSize: 16, fontWeight: 500, letterSpacing: '0.28em', color: 'var(--ivory)', marginBottom: 5 } }, 'DOLCE ATTIRES'),
+              e('p', { style: { fontSize: 10, color: 'var(--silver)', letterSpacing: '0.1em', marginBottom: 3 } }, 'Refined. Timeless. Limited.'),
+              e('p', { style: { fontSize: 9, color: 'var(--ghost)' } }, 'Est. 2023 - Mauritius')
+            ),
+            e('div', { style: { display: 'flex', gap: 44, flexWrap: 'wrap' } },
+              e('div', {},
+                e('p', { className: 'eyebrow', style: { marginBottom: 12 } }, 'Collection'),
+                [['products', 'Henley Shirt'], ['products', 'Pinstripe Pants'], ['lookbook', 'Complete Combo']].map(([id, label]) => e('p', { key: label, style: { marginBottom: 8 } }, e('span', { className: 'nav-link', style: { fontSize: 11 }, onClick: go(id) }, label)))
+              ),
+              e('div', {},
+                e('p', { className: 'eyebrow', style: { marginBottom: 12 } }, 'Info'),
+                ['Sizing', 'Shipping', 'Contact'].map(l => e('p', { key: l, style: { marginBottom: 8 } }, e('span', { className: 'nav-link', style: { fontSize: 11 } }, l)))
+              )
+            )
+          ),
+          e('hr', { className: 'divider', style: { marginBottom: 18 } }),
+          e('div', { style: { display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 10 } },
+            e('p', { style: { fontSize: 9, color: 'var(--silver)' } }, '2025 Dolce Attires. All rights reserved.'),
+            e('p', { style: { fontSize: 9, color: 'var(--silver)' } }, 'MAURITIUS - LUXURY ESSENTIALS')
+          )
+        )
+      );
+    }
+
+    // Main App
+    function App() {
+      return e(React.Fragment, {},
+        e(UrgencyBanner, {}),
+        e(Nav, {}),
+        e('main', {},
+          e(Hero, {}),
+          e('hr', { className: 'divider' }),
+          e(ProductsSection, {}),
+          e('hr', { className: 'divider' }),
+          e(LookbookSection, {}),
+          e(Benefits, {}),
+          e(BrandValues, {}),
+          e(WaitlistCTA, {}),
+          e(Footer, {})
+        )
+      );
+    }
+
+    // Render App
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(e(App));
+  </script>
+</body>
+</html>
